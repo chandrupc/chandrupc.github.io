@@ -1,577 +1,184 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Chandru - Backend Developer</title>
-    <meta name="description" content="">
-    <meta name="author" content="">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chandru, software developer</title>
+<meta name="description" content="I build static websites, fix Java and Spring Boot bugs, and make animated videos that explain software.">
+<meta name="theme-color" content="#ffd92e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314162b'/%3E%3Cpath d='M12 10l-6 6 6 6M20 10l6 6-6 6' fill='none' stroke='%23ffd92e' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Mono;src:url(fonts/mono.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--ink:#14162b;--soft:#4b4e66;--yellow:#ffd92e;--blue:#3451c6;--line:#dcdde6;--code:#171a30;--good:#7ce3b1;--bad:#ff9a9a;
+  --gap:clamp(4.5rem,10vw,8rem)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.125rem/1.6 Bricolage,system-ui,sans-serif;color:var(--ink);background:#fff}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6.4vw,4.6rem);font-weight:800}
+h2{font-size:clamp(2rem,4.2vw,3.1rem);font-weight:750}
+h3{font-size:1.3rem;font-weight:700;letter-spacing:-.01em}
+p{max-width:60ch;text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:650;padding:.85rem 1.4rem;border-radius:10px}
+.btn:hover{background:var(--blue)}
 
-    <!-- Favicons
-    ================================================== -->
-    <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
-    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-    <link rel="apple-touch-icon" sizes="72x72" href="img/apple-touch-icon-72x72.png">
-    <link rel="apple-touch-icon" sizes="114x114" href="img/apple-touch-icon-114x114.png">
+.hero{background:var(--yellow);padding-bottom:var(--gap)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.4rem}
+.top strong{font-size:1.25rem;font-weight:750}
+.top nav{display:flex;gap:1.6rem}
+.top nav a{text-decoration:none;font-weight:550;padding-block:.4rem}
+.top nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center;padding-top:clamp(2rem,6vw,5rem)}
+.hero-grid>*{min-width:0}
+.hero p{margin:1.4rem 0 2rem;font-size:1.25rem;line-height:1.5;max-width:32ch}
 
-    <!-- Bootstrap -->
-    <link rel="stylesheet" type="text/css" href="css/bootstrap.css">
-    <link rel="stylesheet" type="text/css" href="fonts/font-awesome/css/font-awesome.css">
+.bug{background:var(--code);color:#e9eaf6;border-radius:16px;overflow:hidden}
+.bug header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.25rem}
+.bug header span{font:500 .95rem Mono,monospace;color:#b9bcd6}
+.bug button{font:650 1rem Bricolage,sans-serif;background:var(--yellow);color:var(--ink);border:0;border-radius:8px;padding:.6rem 1.05rem;min-height:44px;cursor:pointer}
+.bug button:hover{background:#fff}
+.bug pre{font:400 .95rem/1.75 Mono,monospace;font-variant-ligatures:none;padding:.4rem 1.25rem 1.3rem;min-height:8.6em;white-space:pre-wrap;overflow-wrap:anywhere}
+.bug mark{background:#5d2536;color:#fff;border-radius:4px;padding:.1em .25em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.bug.fixed mark{background:#17513f}
+.out{background:#0c0e1d;padding:1rem 1.25rem 1.2rem;font:400 .95rem/1.7 Mono,monospace;min-height:5em}
+.out b{display:block;font:500 .95rem Bricolage,sans-serif;color:#b9bcd6}
+.out span{display:block;color:var(--bad)}
+.fixed .out span{color:var(--good)}
 
-    <!-- Stylesheet
-    ================================================== -->
-    <link rel="stylesheet" type="text/css" href="css/style.css">
-    <link rel="stylesheet" type="text/css" href="css/prettyPhoto.css">
-    <link href='http://fonts.googleapis.com/css?family=Lato:400,700,900,300' rel='stylesheet' type='text/css'>
-    <link href='http://fonts.googleapis.com/css?family=Open+Sans:400,700,800,600,300' rel='stylesheet' type='text/css'>
-    <script type="text/javascript" src="js/modernizr.custom.js"></script>
+code{font:.92em Mono,monospace}
+section{padding-top:var(--gap)}
+.lead{margin-top:1.1rem;color:var(--soft);font-size:1.2rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.list{list-style:none;padding:0}
+.list li{padding:1rem 0;border-top:1px solid var(--line)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list strong{display:block;font-weight:700}
+.list span{color:var(--soft)}
 
-    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
+.films{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.2rem,3vw,2.4rem);margin-top:2.6rem}
+.films video{display:block;width:100%;aspect-ratio:9/16;border-radius:14px;background:var(--yellow)}
+.films h3{margin:1.1rem 0 .35rem}
+.films p{color:var(--soft);font-size:1.05rem}
+
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:2.6rem}
+.steps li{counter-increment:s;border-top:3px solid var(--ink);padding-top:1rem}
+.steps h3::before{content:counter(s) ". "}
+.steps p{color:var(--soft);margin-top:.4rem;font-size:1.05rem}
+
+.end{margin-top:var(--gap);background:var(--ink);color:#fff;padding-block:clamp(4rem,9vw,7rem)}
+.end p{margin:1.1rem 0 2rem;color:#cfd1e4;font-size:1.2rem}
+.end .btn{background:var(--yellow);color:var(--ink)}
+.end .btn:hover{background:#fff}
+
+@media (max-width:860px){
+  .hero-grid,.split{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .films{grid-template-columns:repeat(3,min(72vw,280px));overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-1.25rem;padding:0 1.25rem 1rem}
+  .films article{scroll-snap-align:center}
+}
+@media (max-width:520px){
+  .top nav{gap:clamp(.6rem,3.4vw,1rem)}
+  .top nav a{font-size:1rem}
+  .steps{grid-template-columns:1fr;gap:1.6rem}
+  .bug pre,.out{font-size:.875rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
+<body>
 
-<body id="page-top" data-spy="scroll" data-target=".navbar-fixed-top">
-
-    <!-- Header -->
-    <header id="header">
-        <div class="intro">
-            <div class="container">
-                <div class="row">
-                    <div class="intro-text">
-                        <h1>I'm
-                            <span class="name">Chandru</span>
-                        </h1>
-                        <p>Backend Developer</p>
-                        <a href="#about" class="btn btn-default btn-lg page-scroll">Know More</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
-    <!-- Navigation -->
-    <div id="nav">
-        <nav class="navbar navbar-custom">
-            <div class="container">
-                <div class="navbar-header">
-                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-main-collapse">
-            <i class="fa fa-bars"></i>
-          </button>
-                    <a class="navbar-brand page-scroll" href="#page-top">Chan</a>
-                </div>
-
-                <!-- Collect the nav links, forms, and other content for toggling -->
-                <div class="collapse navbar-collapse navbar-right navbar-main-collapse">
-                    <ul class="nav navbar-nav">
-                        <!-- Hidden li included to remove active class from about link when scrolled up past about section -->
-                        <li class="hidden">
-                            <a href="#page-top"></a>
-                        </li>
-                        <li>
-                            <a class="page-scroll" href="#about">About</a>
-                        </li>
-                        <li>
-                            <a class="page-scroll" href="#skills">Skills</a>
-                        </li>
-                        <!--<li>
-              <a class="page-scroll" href="#portfolio">Portfolio</a>
-            </li>-->
-                        <li>
-                            <a class="page-scroll" href="#education">Education</a>
-                        </li>
-                        <li>
-                            <a class="page-scroll" href="#contact">Contact</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
+<div class="hero">
+  <header class="wrap top">
+    <strong>Chandru</strong>
+    <nav aria-label="Main"><a href="#java">Java</a><a href="#websites">Websites</a><a href="#videos">Videos</a></nav>
+  </header>
+  <main class="wrap hero-grid" id="top">
+    <div>
+      <h1>Websites built. Java bugs fixed.</h1>
+      <p>I'm a senior backend developer with 8+ years of experience. I also make short animated videos that explain how software works.</p>
+      <a class="btn" href="https://www.fiverr.com/chandru_p">Message me on Fiverr</a>
     </div>
-    <!-- About Section -->
-    <div id="about">
-        <div class="container">
-            <div class="section-title text-center center">
-                <h2>About Me</h2>
-                <hr>
-            </div>
-            <div class="row">
-                <div class="col-md-12 text-center">
-                    <img src="img/about.svg" class="img-responsive" style="width : 150px">
-                </div>
-                <div class="col-md-8 col-md-offset-2">
-                    <div class="about-text">
-                        <p>I am pursuing my B.E Mechanical Engineering in Karpagam College of Engineering, Coimbatore, Tamil Nadu, India. I am passionate towards Programming and I am very interested to solve the logical problems and day-to-day task difficulties.
-                        </p>
-                        <p>
-                            Having core skills of designing models in Mechanical softwares and basic knowledge of analysing the model and producing approximate results.
-                        </p>
-                        <p class="text-center">
-                            <a class="btn btn-primary" href="#">
-                                <i class="fa fa-download"></i> Download Resume</a>
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="bug" id="bug">
+      <header><span>Checkout.java</span><button type="button" id="fix">Fix the bug</button></header>
+      <pre id="code"></pre>
+      <div class="out" aria-live="polite"><b>Output</b><span id="l1"></span></div>
     </div>
-    <!-- Skills Section -->
-    <div id="skills" class="text-center">
-        <div class="container">
-            <div class="section-title center">
-                <h2>Skills</h2>
-                <hr>
-            </div>
-            <div class="row">
-                <div class="col-md-4 col-sm-6 skill">
-                    <span class="chart" data-percent="90">
-                <span class="percent">90</span>
-                    </span>
-                    <h4>JAVA</h4>
-                </div>
-                <div class="col-md-4 col-sm-6 skill">
-                    <span class="chart" data-percent="85">
-            <span class="percent">85</span>
-                    </span>
-                    <h4>MYSQL</h4>
-                </div>
+  </main>
+</div>
 
-                <div class="col-md-4 col-sm-6 skill">
-                    <span class="chart" data-percent="85">
-            <span class="percent">85</span>
-                    </span>
-                    <h4>SERVLET</h4>
-                </div>
+<section id="java" class="wrap split">
+  <div>
+    <h2>Java and Spring Boot fixes</h2>
+    <p class="lead">The bug above is a real one: computers can't store 0.10 exactly as a <code>double</code>, so two small prices add up wrong. I find the cause, fix it, and tell you in plain English what happened.</p>
+  </div>
+  <ul class="list">
+    <li><strong>Errors and crashes</strong><span>Exceptions, failed builds and apps that won't start</span></li>
+    <li><strong>REST APIs</strong><span>Wrong responses, validation and new endpoints</span></li>
+    <li><strong>Databases</strong><span>SQL queries, JPA mappings and connection problems</span></li>
+  </ul>
+</section>
 
-                <div class="col-md-4 col-sm-6 skill">
-                    <span class="chart" data-percent="80">
-            <span class="percent">80</span>
-                    </span>
-                    <h4>HIBERNATE</h4>
-                </div>
-                <div class="col-md-4 col-sm-6 skill">
-                    <span class="chart" data-percent="80">
-            <span class="percent">80</span>
-                    </span>
-                    <h4>HTML</h4>
-                </div>
-                <div class="col-md-4 col-sm-6 skill">
-                    <span class="chart" data-percent="75">
-            <span class="percent">75</span>
-                    </span>
-                    <h4>AJAX</h4>
-                </div>
-                <div class="col-md-4 col-sm-6 skill">
-                    <span class="chart" data-percent="70">
-            <span class="percent">70</span>
-                    </span>
-                    <h4>JAVASCRIPT</h4>
-                </div>
+<section id="websites" class="wrap split">
+  <div>
+    <h2>Static websites</h2>
+    <p class="lead">For a business, a portfolio or an event that needs a clear page and no monthly server bill. You're looking at an example: this page is a few small files, with no template and no website builder.</p>
+  </div>
+  <ul class="list">
+    <li><strong>Works on every screen</strong><span>Phone, tablet and desktop</span></li>
+    <li><strong>Loads fast</strong><span>Plain HTML and CSS, with no trackers and no cookie banner</span></li>
+    <li><strong>Yours to keep</strong><span>You get all the files, and I can set up free hosting in your own account</span></li>
+  </ul>
+</section>
 
+<section id="videos" class="wrap">
+  <h2>Videos that explain software</h2>
+  <p class="lead">I take a video from script to finished animation, and I use AI tools along the way. The narrator is an AI voice, or I can work with your own recording. These three are from Code Sensei, my programming channel.</p>
+  <div class="films">
+    <article><video controls playsinline preload="none" poster="videos/crowdstrike-fields.jpg" src="videos/crowdstrike-fields.mp4" aria-label="Video: the CrowdStrike outage"></video><h3>The CrowdStrike outage</h3><p>How one missing field stopped airports, banks and hospitals.</p></article>
+    <article><video controls playsinline preload="none" poster="videos/log4shell.jpg" src="videos/log4shell.mp4" aria-label="Video: Log4Shell"></video><h3>Log4Shell</h3><p>Why one line of Java logging was rated 10 out of 10 for danger.</p></article>
+    <article><video controls playsinline preload="none" poster="videos/start-vs-run.jpg" src="videos/start-vs-run.mp4" aria-label="Video: start versus run in Java"></video><h3>start() or run()?</h3><p>Java threads, explained with two people and one desk.</p></article>
+  </div>
+</section>
 
-                <div class="col-md-4 col-sm-6 skill">
-                    <span class="chart" data-percent="65">
-            <span class="percent">70</span>
-                    </span>
-                    <h4>BOOTSTRAP</h4>
-                </div>
-                <div class="col-md-4 col-sm-6 skill">
-                    <span class="chart" data-percent="70">
-            <span class="percent">70</span>
-                    </span>
-                    <h4>CSS</h4>
-                </div>
+<section class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><h3>You write</h3><p>Send me the problem, a link or a rough idea.</p></li>
+    <li><h3>We agree</h3><p>You get a price and a date before anything starts.</p></li>
+    <li><h3>I build</h3><p>You see the work early, while changes are easy.</p></li>
+    <li><h3>You check</h3><p>You review it, and I fix what isn't right.</p></li>
+  </ol>
+</section>
 
-                <div class="col-md-4 col-sm-6 skill">
-                    <span class="chart" data-percent="60">
-              <span class="percent">60</span>
-                    </span>
-                    <h4>AUTOCAD</h4>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Portfolio Section -->
-    <!--<div id="portfolio">
-    <div class="container">
-      <div class="section-title text-center center">
-        <h2>Portfolio</h2>
-        <hr>
-      </div>
-      <div class="categories">
-        <ul class="cat">
-          <li>
-            <ol class="type">
-              <li>
-                <a href="#" data-filter="*" class="active">All</a>
-              </li>
-              <li>
-                <a href="#" data-filter=".web">Web Design</a>
-              </li>
-              <li>
-                <a href="#" data-filter=".app">App Development</a>
-              </li>
-              <li>
-                <a href="#" data-filter=".branding">Branding</a>
-              </li>
-            </ol>
-          </li>
-        </ul>
-        <div class="clearfix"></div>
-      </div>
-      <div class="row">
-        <div class="portfolio-items">
-          <div class="col-sm-6 col-md-3 col-lg-3 web">
-            <div class="portfolio-item">
-              <div class="hover-bg">
-                <a href="img/portfolio/01-large.jpg" title="Project description" rel="prettyPhoto">
-                  <div class="hover-text">
-                    <h4>Project Title</h4>
-                    <small>Web Design</small>
-                  </div>
-                  <img src="img/portfolio/01-small.jpg" class="img-responsive" alt="Project Title"> </a>
-              </div>
-            </div>
-          </div>
-          <div class="col-sm-6 col-md-3 col-lg-3 app">
-            <div class="portfolio-item">
-              <div class="hover-bg">
-                <a href="img/portfolio/02-large.jpg" title="Project description" rel="prettyPhoto">
-                  <div class="hover-text">
-                    <h4>Project Title</h4>
-                    <small>App Development</small>
-                  </div>
-                  <img src="img/portfolio/02-small.jpg" class="img-responsive" alt="Project Title"> </a>
-              </div>
-            </div>
-          </div>
-          <div class="col-sm-6 col-md-3 col-lg-3 web">
-            <div class="portfolio-item">
-              <div class="hover-bg">
-                <a href="img/portfolio/03-large.jpg" title="Project description" rel="prettyPhoto">
-                  <div class="hover-text">
-                    <h4>Project Title</h4>
-                    <small>Web Design</small>
-                  </div>
-                  <img src="img/portfolio/03-small.jpg" class="img-responsive" alt="Project Title"> </a>
-              </div>
-            </div>
-          </div>
-          <div class="col-sm-6 col-md-3 col-lg-3 web">
-            <div class="portfolio-item">
-              <div class="hover-bg">
-                <a href="img/portfolio/04-large.jpg" title="Project description" rel="prettyPhoto">
-                  <div class="hover-text">
-                    <h4>Project Title</h4>
-                    <small>Web Design</small>
-                  </div>
-                  <img src="img/portfolio/04-small.jpg" class="img-responsive" alt="Project Title"> </a>
-              </div>
-            </div>
-          </div>
-          <div class="col-sm-6 col-md-3 col-lg-3 app">
-            <div class="portfolio-item">
-              <div class="hover-bg">
-                <a href="img/portfolio/05-large.jpg" title="Project description" rel="prettyPhoto">
-                  <div class="hover-text">
-                    <h4>Project Title</h4>
-                    <small>App Development</small>
-                  </div>
-                  <img src="img/portfolio/05-small.jpg" class="img-responsive" alt="Project Title"> </a>
-              </div>
-            </div>
-          </div>
-          <div class="col-sm-6 col-md-3 col-lg-3 branding">
-            <div class="portfolio-item">
-              <div class="hover-bg">
-                <a href="img/portfolio/06-large.jpg" title="Project description" rel="prettyPhoto">
-                  <div class="hover-text">
-                    <h4>Project Title</h4>
-                    <small>Branding</small>
-                  </div>
-                  <img src="img/portfolio/06-small.jpg" class="img-responsive" alt="Project Title"> </a>
-              </div>
-            </div>
-          </div>
-          <div class="col-sm-6 col-md-3 col-lg-3 branding app">
-            <div class="portfolio-item">
-              <div class="hover-bg">
-                <a href="img/portfolio/07-large.jpg" title="Project description" rel="prettyPhoto">
-                  <div class="hover-text">
-                    <h4>Project Title</h4>
-                    <small>App Development, Branding</small>
-                  </div>
-                  <img src="img/portfolio/07-small.jpg" class="img-responsive" alt="Project Title"> </a>
-              </div>
-            </div>
-          </div>
-          <div class="col-sm-6 col-md-3 col-lg-3 web">
-            <div class="portfolio-item">
-              <div class="hover-bg">
-                <a href="img/portfolio/08-large.jpg" title="Project description" rel="prettyPhoto">
-                  <div class="hover-text">
-                    <h4>Project Title</h4>
-                    <small>Web Design</small>
-                  </div>
-                  <img src="img/portfolio/08-small.jpg" class="img-responsive" alt="Project Title"> </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>-->
-    <!-- Achievements Section -->
-    <!--<div id="achievements" class="text-center">
-    <div class="container">
-      <div class="section-title center">
-        <h2>Some Stats</h2>
-        <hr>
-      </div>
-      <div class="row">
-        <div class="col-md-3 col-sm-3 wow fadeInDown" data-wow-delay="200ms">
-          <div class="achievement-box">
-            <span class="count">310</span>
-            <h4>Happy Clients</h4>
-          </div>
-        </div>
-        <div class="col-md-3 col-sm-3 wow fadeInDown" data-wow-delay="400ms">
-          <div class="achievement-box">
-            <span class="count">4700</span>
-            <h4>Hours of Work</h4>
-          </div>
-        </div>
-        <div class="col-md-3 col-sm-3 wow fadeInDown" data-wow-delay="600ms">
-          <div class="achievement-box">
-            <span class="count">30</span>
-            <h4>Awards Won</h4>
-          </div>
-        </div>
-        <div class="col-md-3 col-sm-3 wow fadeInDown" data-wow-delay="800ms">
-          <div class="achievement-box">
-            <span class="count">8</span>
-            <h4>Years of Experience</h4>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>-->
-    <!-- Resume Section 
-  <div id="resume" class="text-center">
-    <div class="container">
-      <div class="section-title center">
-        <h2>Experience</h2>
-        <hr>
-      </div>
-      <div class="row">
-        <div class="col-lg-12">
-          <ul class="timeline">
-            <li>
-              <div class="timeline-image">
-                <h4>Feb 2013
-                  <br> -
-                  <br> Present </h4>
-              </div>
-              <div class="timeline-panel">
-                <div class="timeline-heading">
-                  <h4>Creative Agency</h4>
-                  <h4 class="subheading">UX Developer</h4>
-                </div>
-                <div class="timeline-body">
-                  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis sed dapibus leo nec ornare diamcommodo nibh
-                    ante facilisis.</p>
-                </div>
-              </div>
-            </li>
-            <li class="timeline-inverted">
-              <div class="timeline-image">
-                <h4>Nov 2011
-                  <br> -
-                  <br> Jan 2013 </h4>
-              </div>
-              <div class="timeline-panel">
-                <div class="timeline-heading">
-                  <h4>Creative Agency</h4>
-                  <h4 class="subheading">Front-end Developer</h4>
-                </div>
-                <div class="timeline-body">
-                  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis sed dapibus leo nec ornare diamcommodo nibh
-                    ante facilisis.</p>
-                </div>
-              </div>
-            </li>
-            <li>
-              <div class="timeline-image">
-                <h4>Dec 2009
-                  <br> -
-                  <br> May 2011 </h4>
-              </div>
-              <div class="timeline-panel">
-                <div class="timeline-heading">
-                  <h4>Creative Agency</h4>
-                  <h4 class="subheading">UX Designer</h4>
-                </div>
-                <div class="timeline-body">
-                  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis sed dapibus leo nec ornare diamcommodo nibh
-                    ante facilisis.</p>
-                </div>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>-->
-    <div id="education" class="container">
-        <div class="section-title center">
-            <h2>Education</h2>
-            <hr>
-        </div>
-        <div class="row">
-            <div class="col-lg-12">
-                <ul class="timeline">
+<footer class="end">
+  <div class="wrap">
+    <h2>Tell me what you need</h2>
+    <p>If it isn't something I can do well, I'll say so.</p>
+    <a class="btn" href="https://www.fiverr.com/chandru_p">Message me on Fiverr</a>
+  </div>
+</footer>
 
-                    <!-- Education Section-->
-
-                    <li>
-                        <div class="timeline-image">
-                            <h4>2015
-                                <br> -
-                                <br> 2019 </h4>
-                        </div>
-                        <div class="timeline-panel">
-                            <div class="timeline-heading">
-                                <h4>Anna University</h4>
-                                <h4 class="subheading">Bachelor Degree</h4>
-                            </div>
-                            <div class="timeline-body">
-                                <p>Pursuing Batchelor degree(B.E Mechanical Engineering) in Karpagam college of Engineering, Coimbatore, Tamil Nadu, India</p>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="timeline-inverted">
-                        <div class="timeline-image">
-                            <h4>2015
-                                <br> -
-                                <br> 2013 </h4>
-                        </div>
-                        <div class="timeline-panel">
-                            <div class="timeline-heading">
-                                <h4>School Name</h4>
-                                <h4 class="subheading">High School Degree</h4>
-                            </div>
-                            <div class="timeline-body">
-                                <p>Completed my schooling in Bala Barathi Matric Higher Secondary School, Salem, Tamil Nadu, India</p>
-                            </div>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </div>
-    </div>
-    <!-- Contact Section -->
-    <div id="contact" class="text-center">
-        <div class="container">
-            <div class="section-title center">
-                <h2>Contact</h2>
-                <hr>
-            </div>
-            <div class="col-md-8 col-md-offset-2">
-                <div class="col-md-4">
-                    <i class="fa fa-map-marker fa-2x"></i>
-                    <p>491, Gandhi Nagar, Salem
-                        <br> Tamil Nadu, 641 032</p>
-                </div>
-                <div class="col-md-4">
-                    <i class="fa fa-envelope-o fa-2x"></i>
-                    <p>chandruchan98@gmail.com</p>
-                </div>
-                <div class="col-md-4">
-                    <i class="fa fa-phone fa-2x"></i>
-                    <p> +91 96 293 82972</p>
-                </div>
-                <div class="clearfix"></div>
-            </div>
-            <div class="col-md-8 col-md-offset-2">
-                <h3>Leave me a message</h3>
-                <form name="sentMessage" id="contactForm" action="mail/contact_me.php" method="post">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <input type="text" id="name" class="form-control" placeholder="Name" required="required">
-                                <p class="help-block text-danger"></p>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <input type="email" id="email" class="form-control" placeholder="Email" required="required">
-                                <p class="help-block text-danger"></p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <textarea name="message" id="message" class="form-control" rows="4" placeholder="Message" required></textarea>
-                        <p class="help-block text-danger"></p>
-                    </div>
-                    <div id="success"></div>
-                    <button type="submit" class="btn btn-default">Send Message</button>
-                </form>
-                <div class="social">
-                    <ul>
-                        <li>
-                            <a href="https://www.facebook.com/chandru.adi" target="_blank">
-                                <i class="fa fa-facebook"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://twitter.com/chandruadi5" target="_blank">
-                                <i class="fa fa-twitter"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://github.com/chandrupc/" target="_blank">
-                                <i class="fa fa-github"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://www.instagram.com/p.e.a.c.e__b.r.o/" target="_blank">
-                                <i class="fa fa-instagram"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://www.linkedin.com/in/chandru-chan-4b504112a/" target="_blank">
-                                <i class="fa fa-linkedin"></i>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div id="footer">
-        <div class="container text-center">
-            <div class="fnav">
-                <p>Copyright &copy; 2017 Chan. Designed by Chan
-                </p>
-            </div>
-        </div>
-    </div>
-    <script type="text/javascript" src="js/jquery.1.11.1.js"></script>
-    <script type="text/javascript" src="js/bootstrap.js"></script>
-    <script type="text/javascript" src="js/SmoothScroll.js"></script>
-    <script type="text/javascript" src="js/easypiechart.js"></script>
-    <script type="text/javascript" src="js/jquery.prettyPhoto.js"></script>
-    <script type="text/javascript" src="js/jquery.isotope.js"></script>
-    <script type="text/javascript" src="js/jquery.counterup.js"></script>
-    <script type="text/javascript" src="js/waypoints.js"></script>
-    <script type="text/javascript" src="js/jqBootstrapValidation.js"></script>
-    <script type="text/javascript" src="js/contact_me.js"></script>
-    <script type="text/javascript" src="js/main.js"></script>
-    <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+<script>
+// Both versions were run on JDK 25; the output below is the real output.
+const states = {
+  bug: { code: '<mark>double total = 0.10 + 0.20;</mark>\n\nIO.println("Total: " + total);', out: 'Total: 0.30000000000000004', btn: 'Fix the bug' },
+  fixed: { code: '<mark>var total = new BigDecimal("0.10")</mark>\n<mark>  .add(new BigDecimal("0.20"));</mark>\n\nIO.println("Total: " + total);', out: 'Total: 0.30', btn: 'Show the bug' }
+};
+const $ = id => document.getElementById(id);
+function show(name) {
+  const s = states[name];
+  $('bug').classList.toggle('fixed', name === 'fixed');
+  $('code').innerHTML = s.code;
+  $('l1').textContent = s.out;
+  $('fix').textContent = s.btn;
+}
+show('bug');
+$('fix').onclick = () => show($('bug').classList.contains('fixed') ? 'bug' : 'fixed');
+</script>
 </body>
-
 </html>
