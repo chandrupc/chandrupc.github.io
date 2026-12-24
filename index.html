@@ -26,7 +26,9 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
 .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:650;padding:.85rem 1.4rem;border-radius:10px}
 .btn:hover{background:var(--blue)}
-.after{margin-top:1.8rem}
+.after{margin-top:1.8rem;display:flex;flex-wrap:wrap;gap:.8rem}
+.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.line:hover{color:#fff;box-shadow:none}
 
 .hero{background:var(--yellow);padding-bottom:var(--gap)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.4rem}
@@ -116,7 +118,7 @@ section{padding-top:var(--gap)}
   <div>
     <h2>Java and Spring Boot fixes</h2>
     <p class="lead">The bug above is a real one: computers can't store 0.10 exactly as a <code>double</code>, so two small prices add up wrong. I find the cause, fix it, and tell you in plain English what happened.</p>
-    <a class="btn after" href="https://www.fiverr.com/chandru_p/fix-bugs-in-your-java-or-spring-boot-application">Get a Java bug fixed, from $30</a>
+    <div class="after"><a class="btn" href="https://www.fiverr.com/chandru_p/fix-bugs-in-your-java-or-spring-boot-application">Get a bug fixed</a> <a class="btn line" href="https://www.fiverr.com/chandru_p/build-a-small-rest-api-in-java-spring-boot">Get a REST API built</a></div>
   </div>
   <ul class="list">
     <li><strong>Errors and crashes</strong><span>Exceptions, failed builds and apps that won't start</span></li>
